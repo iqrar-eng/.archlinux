@@ -3,7 +3,7 @@
 fd -H -t l -E 'archlinux/*' . "$HOME" | while IFS= read -r f; do
   target=$(readlink -f "$f")
   case "$target" in
-  "$HOME"/archlinux/*) ;;
+  "$HOME"/.archlinux/*) ;;
   *) continue ;;
   esac
   if [ ! -e "$f" ]; then
@@ -15,10 +15,10 @@ fd -H -t l -E 'archlinux/*' . "$HOME" | while IFS= read -r f; do
     continue
   fi
   echo "$f"
-done | sed "s|^$HOME/||" | sort >"$HOME/archlinux/generated/symlinks"
+done | sed "s|^$HOME/||" | sort >"$HOME/.archlinux/generated/symlinks"
 
-pacman -Qqen >"$HOME/archlinux/generated/pacman.packages"
-pacman -Qqem >"$HOME/archlinux/generated/yay.packages"
+pacman -Qqen >"$HOME/.archlinux/generated/pacman.packages"
+pacman -Qqem >"$HOME/.archlinux/generated/yay.packages"
 
 # ------------------------------------------------
 
@@ -28,7 +28,7 @@ yay -Sc --noconfirm               # clean package cache
 
 repos=(
   "$HOME/hw"
-  "$HOME/archlinux"
+  "$HOME/.archlinux"
   "$HOME/personal/profile"
 )
 for repo in "${repos[@]}"; do
@@ -39,7 +39,6 @@ for repo in "${repos[@]}"; do
 done
 
 roots=(
-  # ~/projects
   ~/.src
 )
 find "${roots[@]}" -name .git -type d -print0 | while IFS= read -r -d '' d; do
@@ -50,7 +49,7 @@ find "${roots[@]}" -name .git -type d -print0 | while IFS= read -r -d '' d; do
   git -C "$repo" pull
 done
 
-~/archlinux/util/common
+~/.archlinux/util/common
 
 # ------------------------------------------------
 

@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
 
 curl https://raw.githubusercontent.com/CogentRedTester/mpv-scripts/refs/heads/master/keep-session.lua \
-  -o ~/archlinux/.config/mpv/scripts/keep-session.lua
+  -o ~/.archlinux/.config/mpv/scripts/keep-session.lua
+
+curl https://raw.githubusercontent.com/Shallow-Seek/fazif.yazi/refs/heads/main/fazifrg \
+  -o ~/.archlinux/.config/tmux/bin/fazifrg
+chmod +x ~/.archlinux/.config/tmux/bin/fazifrg
 
 ya pkg upgrade --discard
 nvim --headless "+Lazy! sync" +qa

@@ -14,20 +14,20 @@ curl -fsSL https://raw.githubusercontent.com/iqrar-eng/archlinux/main/generated/
 
 # ------------------------------------------------
 
-git clone https://github.com/iqrar-eng/archlinux ~/archlinux
+git clone https://github.com/iqrar-eng/archlinux ~/.archlinux
 
 pushd "$HOME"
 while IFS= read -r p; do
   [ -z "$p" ] && continue
   rm -rf "$p"
   mkdir -p "$(dirname "$p")"
-  ln -sfn "$HOME/archlinux/$p" "$p"
-done <"$HOME/archlinux/generated/symlinks"
+  ln -sfn "$HOME/.archlinux/$p" "$p"
+done <"$HOME/.archlinux/generated/symlinks"
 popd
 
 sudo rm -rf "/etc/keyd/default.conf"
 sudo mkdir -p /etc/keyd
-sudo ln -sfn "$HOME/archlinux/etc/keyd/default.conf" "/etc/keyd/default.conf"
+sudo ln -sfn "$HOME/.archlinux/etc/keyd/default.conf" "/etc/keyd/default.conf"
 
 # ------------------------------------------------
 
@@ -46,7 +46,9 @@ ExecStart=-/usr/bin/agetty --autologin iqrar --noclear %I $TERM
 EOF
 sudo systemctl daemon-reload
 
-~/archlinux/util/common
+~/.archlinux/util/common
+
+xdg-mime default firefox.desktop application/pdf
 
 # ------------------------------------------------
 

@@ -41,8 +41,6 @@ elif [ -f /etc/bash_completion ]; then
   source /etc/bash_completion
 fi
 
-alias ls='ls --hyperlink=always --color=always -A --group-directories-first'
-
 source <(fzf --bash)
 
 export FZF_DEFAULT_OPTS="
@@ -56,7 +54,8 @@ export FZF_DEFAULT_OPTS="
 --multi
 --cycle
 --layout=reverse
---walker-skip .git,node_modules,target
+--bind=change:first
+
 --bind 'alt-y:execute-silent(realpath -- {} | wl-copy)'
 --bind 'alt-c:execute-silent(printf %s {+} | wl-copy)'
 --bind 'shift-end:kill-line'
@@ -66,6 +65,8 @@ export FZF_DEFAULT_OPTS="
 --bind 'alt-7:preview-page-up'
 --bind 'ctrl-home:first'
 --bind 'ctrl-end:last'
+
+# https://github.com/Shallow-Seek/fazif.yazi/blob/main/faziffd
 --preview '
 printf \"\\033_Ga=d,q=1\\033\\\\\"
 if [ -d {} ]; then

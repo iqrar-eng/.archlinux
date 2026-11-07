@@ -42,7 +42,7 @@ return {
 						end
 					end,
 				})
-				:map("<leader>as")
+				:map("<leader>u_d")
 		end,
 	},
 }

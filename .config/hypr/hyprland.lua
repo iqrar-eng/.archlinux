@@ -2,23 +2,17 @@
 ---- MY PROGRAMS ----
 ---------------------
 
-local firefox = "firefox"
-local tmux = "kitty --class kitty-tmux ~/archlinux/.config/tmux/bin/open"
+local browser = "firefox"
+local tmux = "kitty --class kitty-tmux ~/.archlinux/.config/tmux/bin/open"
 local clipboard = "copyq --start-server show"
-local fileManager = "~/archlinux/.config/yazi/bin/open"
+local fileManager = "~/.archlinux/.config/yazi/bin/open"
 local player = "mpv"
 
 ------------------------
 ---- RULES ---
 ------------------------
 
-hl.workspace_rule({ workspace = "1", on_created_empty = firefox })
-hl.workspace_rule({ workspace = "2", on_created_empty = tmux })
-hl.workspace_rule({ workspace = "4", on_created_empty = clipboard })
-hl.workspace_rule({ workspace = "5", on_created_empty = fileManager })
-hl.workspace_rule({ workspace = "6", on_created_empty = player })
-
-hl.window_rule({ match = { class = "firefox" }, workspace = "1" })
+hl.window_rule({ match = { class = "Firefox" }, workspace = "1" })
 hl.window_rule({ match = { class = "kitty-tmux" }, workspace = "2" })
 hl.window_rule({ match = { class = "com.github.hluk.copyq" }, workspace = "4" })
 hl.window_rule({ match = { class = "kitty-yazi" }, workspace = "5" })
@@ -26,12 +20,24 @@ hl.window_rule({ match = { class = "mpv" }, workspace = "6" })
 
 hl.window_rule({ match = { workspace = "w[tv1]" }, border_size = 0, rounding = 0 })
 
--------------------
----- AUTOSTART ----
--------------------
+local programs = {
+	[1] = browser,
+	[2] = tmux,
+	[4] = clipboard,
+	[5] = fileManager,
+	[6] = player,
+}
+
+hl.on("workspace.created", function(ws)
+	local cmd = programs[ws.id]
+	if cmd and ws.is_empty then
+		hl.exec_cmd(cmd)
+	end
+end)
 
 -- See https://wiki.hypr.land/Configuring/Basics/Autostart/
 hl.on("hyprland.start", function()
+	hl.exec_cmd("hypridle")
 	hl.exec_cmd("trash-empty -f 30")
 	hl.exec_cmd("batsignal -e -b -w 35 -c 20 -d 10 -f 90")
 	hl.exec_cmd(clipboard)
@@ -79,8 +85,8 @@ hl.config({
 
 	decoration = {
 		rounding = 0,
-    shadow = { enabled = false },
-    blur = { enabled = false },
+		shadow = { enabled = false },
+		blur = { enabled = false },
 	},
 
 	animations = { enabled = false },
@@ -99,7 +105,7 @@ hl.config({
 	},
 
 	input = {
-		sensitivity = 1,
+		sensitivity = 0.7,
 		touchpad = {
 			natural_scroll = true,
 		},

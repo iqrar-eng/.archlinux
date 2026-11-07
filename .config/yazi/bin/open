@@ -2,12 +2,16 @@
 
 MY_ID=123456
 
-PATHS=()
-for arg in "$@"; do
-  PATHS+=("$(realpath -sm -- "$arg")")
-done
+open_in_yazi() {
+  local dir=$1
+  [ -d "$dir" ] || dir=$(dirname "$1")
+  ya emit-to "$MY_ID" tab_create "$dir" && { [ -d "$1" ] || ya emit-to "$MY_ID" reveal "$1"; }
+}
 
-ya emit-to "$MY_ID" plugin autosave ${PATHS:+load} "${PATHS[@]}" 2>/dev/null ||
-  kitty --class kitty-yazi -e yazi --client-id "$MY_ID" "${PATHS[@]}"
+if open_in_yazi "$1" 2>/dev/null; then
+  for p in "${@:2}"; do open_in_yazi "$p"; done
+else
+  kitty --class kitty-yazi -e yazi --client-id "$MY_ID" "$@"
+fi
 
 hyprctl dispatch 'hl.dsp.focus({ workspace = "5" })' >/dev/null

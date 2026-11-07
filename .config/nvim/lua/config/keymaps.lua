@@ -1,5 +1,6 @@
 vim.keymap.set({ "n", "x", "o" }, "<Right>", "<nop>")
 vim.keymap.set({ "n", "x", "o" }, "<Down>", "<nop>")
+vim.keymap.set({ "n", "x", "o" }, "\\", "<nop>")
 
 local function remote_scroll(filetypes, dir)
 	return function()
@@ -31,7 +32,7 @@ vim.keymap.set("n", "<leader>fe", function()
 	Snacks.explorer({ focus = false })
 end, { expr = true, desc = "Toggle explorer" })
 
-vim.keymap.set("n", "<leader>av", function()
+vim.keymap.set("n", "<leader>u_v", function()
 	local file = vim.fn.expand("%")
 	if vim.fn.executable(file) == 1 then
 		vim.cmd("!chmod -x " .. file)
@@ -85,7 +86,7 @@ local function yank_selection_text()
 	return text
 end
 
-local SLIME = "~/archlinux/.config/tmux/bin/slime"
+local SLIME = "~/.archlinux/.config/tmux/bin/slime"
 local function bind_send_text(lhs, flags, desc)
 	local function send(text, count)
 		local cmd = SLIME
@@ -120,7 +121,7 @@ bind_send_text("<leader>hm", "--jump --no-cancel", "Slime: send, jump, no cancel
 
 ----------------------------------------------
 
-local cmd = "hyprctl dispatch 'hl.dsp.focus({ workspace = \"1\" })' && ~/archlinux/.config/hypr/bin/paste"
+local cmd = [[hyprctl dispatch 'hl.dsp.focus({ workspace = "1" })' && ~/.archlinux/.config/hypr/bin/paste]]
 local function send_content(content)
 	vim.fn.setreg("+", content)
 	vim.fn.jobstart(cmd, { detach = true })
@@ -144,31 +145,21 @@ bind_send("<leader>he")
 
 ----------------------------------------------
 
-vim.keymap.set("n", "<leader>gma", "<cmd>Git add -A<CR>")
-vim.keymap.set("n", "<leader>gmp", ":Git push<CR>")
-vim.keymap.set("n", "<leader>gmcu", "<cmd>Git commit --message='chore: update'<CR>")
+vim.keymap.set("n", "<leader>g_a", "<cmd>Git add -A<CR>")
+vim.keymap.set("n", "<leader>g_p", ":Git push<CR>")
+vim.keymap.set("n", "<leader>g_cu", "<cmd>Git commit --message='chore: update'<CR>")
 
 vim.keymap.set("n", "]j", "<cmd>Gitsigns nav_hunk next --target=staged<CR>", { desc = "GitSigns Next Hunk" })
 vim.keymap.set("n", "[j", "<cmd>Gitsigns nav_hunk prev --target=staged<CR>", { desc = "GitSigns Prev Hunk" })
 vim.keymap.set("n", "]J", "<cmd>Gitsigns nav_hunk last --target=staged<CR>", { desc = "GitSigns Last Hunk" })
 vim.keymap.set("n", "[J", "<cmd>Gitsigns nav_hunk first --target=staged<CR>", { desc = "GitSigns First Hunk" })
 
-vim.keymap.set("n", "<leader>gmr", "<cmd>Gitsigns reset_buffer_index<CR>")
-
----------------------------------------------
+vim.keymap.set("n", "<leader>g_r", "<cmd>Gitsigns reset_buffer_index<CR>")
 
 vim.keymap.set("n", "<leader>ak", '<cmd>!keyd reload<CR><cmd>echo "keyd reloaded"<CR>')
 vim.keymap.set("n", "<leader>aX", "<cmd>LazyExtras<CR>")
 vim.keymap.set("n", "<leader>ad", "<cmd>Sexplore<CR>")
 vim.keymap.set("x", "<leader>ao", ':g#^$#normal! "_dd<CR><Cmd>noh<CR>', { desc = "delete empty lines" })
-
 vim.keymap.set({ "o", "x" }, "iL", "il")
 vim.keymap.set("n", "<leader>a[", "istylua: ignore<Esc>[ ==gcc", { desc = "snippet stylua: ignore", remap = true })
 vim.keymap.set("n", "<leader>a]", "o<C-o>48i-<Esc>==gcc] ", { desc = "snippet separator", remap = true })
-
-vim.keymap.set(
-	"n",
-	"<leader>ac",
-	'<cmd>!tmux neww -c "$(pwd)"<cr><cmd>!tmux neww -c "$(pwd)" "npm run dev"<cr>',
-	{ desc = "tmux neww (cwd) ; nmp run dev" }
-)

@@ -33,7 +33,7 @@ return {
 		},
 		keys = {
 			{
-				"<leader>aw",
+				"<leader>u_w",
 				function()
 					local cfg = require("which-key.config")
 					local is_key_sort = vim.deep_equal(cfg.options.sort, { "alphanum" })
@@ -43,7 +43,14 @@ return {
 				desc = "toggle which-key sort order",
 			},
 			{
-				"<leader>gm<leader>",
+				"<leader>u_<leader>",
+				function()
+					require("which-key").show({ keys = "<leader>u", loop = true })
+				end,
+				desc = "Hydra Mode (which-key)",
+			},
+			{
+				"<leader>g_<leader>",
 				function()
 					require("which-key").show({ keys = "<leader>g", loop = true })
 				end,

@@ -10,8 +10,13 @@ hash = "e0017cae4c0772dd41b7e7c259a6e683"
 
 [[plugin.deps]]
 use = "iqrar-eng/autosave"
-rev = "5b208dd"
-hash = "1d17f1b3b3dfb5e4670f21067ec4af94"
+rev = "ac2ef82"
+hash = "be7cbaf07840bb6835bfca4fe339098d"
+
+[[plugin.deps]]
+use = "FichteFoll/goto-sibling"
+rev = "787ba39"
+hash = "c01976a3787eb6a0c66ce2be8f1d1884"
 
 [[flavor.deps]]
 use = "yazi-rs/flavors:catppuccin-mocha"

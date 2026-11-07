@@ -17,6 +17,11 @@ cursor_blink = true
 [which]
 sort_by      	 = "desc"
 
+[opener]
+play = [
+	{ run = "mpv %s", desc = "mpv", orphan = true },
+]
+
 [plugin]
 prepend_preloaders = [
   # Do not preload files in mounted locations:

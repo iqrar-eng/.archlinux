@@ -200,11 +200,25 @@ return {
 							},
 						},
 					},
+
+          lines = {
+            layout = {
+              preview = "top",
+              layout = {
+                box = "vertical",
+                { win = "preview", height = 0.7 },
+                { win = "input", height = 1 },
+                { win = "list" },
+              },
+            },
+          },
+
 					todo_comments = { hidden = true },
 					explorer = { hidden = true, ignored = true },
-					files = { hidden = true, follow = true },
-					grep = { hidden = true, follow = true },
-					grep_word = { hidden = true, follow = true, auto_confirm = true },
+
+					files = { hidden = true },
+					grep = { hidden = true },
+					grep_word = { hidden = true, auto_confirm = true },
 				},
         -- stylua: ignore
 				win = {
@@ -259,7 +273,7 @@ return {
 		},
 		-- stylua: ignore
 		keys = {
-		  { "<leader>gms", function() Snacks.picker.git_diff({ staged = false, group = true }) end, desc = "Git Status" },
+		  { "<leader>g_s", function() Snacks.picker.git_diff({ staged = false, group = true }) end, desc = "Git Status" },
 		  { "<leader>aY", function() Snacks.picker.harpoon() end, desc = "harpoon Picker" },
 		  { "<leader>aQ", function() Snacks.picker.harpoon({ harpoon_list = "quickfix" }) end, desc = "harpoon Picker (quickfix)" },
 		  { "<leader>aZ", function() Snacks.picker.harpoon({ harpoon_list = "bookmarks" }) end, desc = "harpoon Picker (bookmarks)" },
@@ -291,9 +305,9 @@ return {
 			end
 
 			register("<leader>k", {
-				{ "~/archlinux" },
+				{ "~/.archlinux" },
 				{ "~/.src/better-auth/docs/content/docs", "better-auth" },
-				{ "~/archlinux/.config/nvim", "nvim" },
+				{ "~/.archlinux/.config/nvim", "nvim" },
 				{ "~/.src/prisma/apps/docs/content/docs", "prisma" },
 				{ "~/.local/share/Trash/files", "trash" },
 				{ "~" },
@@ -302,12 +316,13 @@ return {
 				{ "~/.src/mdn/files/en-us/web/api", "mdn api" },
 				{ "~/.src/mdn/files/en-us/web/javascript", "mdn javascript" },
 				{ "~/.src/typescript-cheatsheets-react/docs", "typescript-cheatsheets-react" },
-				{ "~/.local/share/nvim/lazy/LazyVim", "lazyVim" },
+				{ "~/.local/share/nvim/lazy/", "lazy" },
 				{ "~/medical" },
 				{ "~/.src/next.js/docs/01-app", "next.js" },
 				{ "~/.src/node/doc/api", "node" },
 				{ "~/personal" },
 				{ "~/projects/" },
+				{ "~/.local/share/nvim/lazy/LazyVim", "lazyVim" },
 			})
 		end,
 	},

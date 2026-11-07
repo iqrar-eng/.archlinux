@@ -23,12 +23,18 @@ function blerc/vim-mode-hook {
 
   ble-bind -m vi_nmap -c 'SP s' 'source ~/.bashrc'
   ble-bind -m vi_nmap -c 'SP i' 'yay -Slq | fzf -q "$1" -m --preview "yay -Si {1}"| xargs -ro yay -S --needed --noconfirm'
-  ble-bind -m vi_nmap -c 'SP r' 'yay -Qq | fzf -q "$1" -m --preview "yay -Qi {1}" | xargs -ro yay -Rns --noconfirm'
   ble-bind -m vi_nmap -c 'SP I' 'pacman -Slq | fzf -q "$1" -m --preview "pacman -Si {1}" | xargs -ro sudo pacman -S --needed --noconfirm'
-  ble-bind -m vi_nmap -c 'SP R' 'pacman -Qq | fzf -q "$1" -m --preview "pacman -Qi {1}" | xargs -ro sudo pacman -Rns --noconfirm'
+  ble-bind -m vi_nmap -c 'SP r' 'yay -Qq | fzf -q "$1" -m --preview "yay -Qi {1}" | xargs -ro yay -Rns --noconfirm'
+  ble-bind -m vi_nmap -c 'SP n' 'tmux neww npm run dev'
+  ble-bind -m vi_nmap -c 'SP l' 'ls -A --color=always --hyperlink=always --group-directories-first'
 
-  ble-sabbrev -i '\n'='npm run dev'
-  ble-sabbrev -i '\d'=' | wl-copy && hyprctl dispatch "hl.dsp.focus({ workspace = \"1\" })" && ~/.config/hypr/bin/paste'
+  wlp() {
+    wl-copy && hyprctl dispatch 'hl.dsp.focus({ workspace = "1" })' >/dev/null && ~/.config/hypr/bin/paste
+  }
+  ble-bind -m vi_nmap -s 'SP p' 'A | wlp\C-m'
+
+  ble-bind -m vi_nmap -s 'SP f' 'A | fzf\C-m'
+  ble-bind -m vi_nmap -s 'SP t' 'Isudo \C-m'
 
   # ------------------------------------------------
 
