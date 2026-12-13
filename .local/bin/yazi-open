@@ -11,7 +11,7 @@ open_in_yazi() {
 if open_in_yazi "$1" 2>/dev/null; then
   for p in "${@:2}"; do open_in_yazi "$p"; done
 else
-  kitty --class kitty-yazi -e yazi --client-id "$MY_ID" "$@"
+  kitty --class kitty-yazi -e env SESSION_AUTOSAVE=1 yazi --client-id "$MY_ID" "$@"
 fi
 
 hyprctl dispatch 'hl.dsp.focus({ workspace = "5" })' >/dev/null

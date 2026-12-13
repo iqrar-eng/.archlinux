@@ -55,9 +55,11 @@ export FZF_DEFAULT_OPTS="
 --cycle
 --layout=reverse
 --bind=change:first
+--walker-skip=$(sed -n 's|/$||;s|.*/||;/./p' ~/.config/fd/ignore | paste -sd,)
 
 --bind 'alt-y:execute-silent(realpath -- {} | wl-copy)'
 --bind 'alt-c:execute-silent(printf %s {+} | wl-copy)'
+--bind 'ctrl-o:become(for f in {+}; do xdg-open \"\$f\" & done)'
 --bind 'shift-end:kill-line'
 --bind 'alt-p:toggle-preview'
 --bind 'ctrl-a:toggle-all'

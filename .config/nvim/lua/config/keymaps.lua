@@ -86,14 +86,10 @@ local function yank_selection_text()
 	return text
 end
 
-local SLIME = "~/.archlinux/.config/tmux/bin/slime"
 local function bind_send_text(lhs, flags, desc)
 	local function send(text, count)
-		local cmd = SLIME
-		if count > 0 then
-			cmd = cmd .. " " .. count
-		end
-		cmd = cmd .. " " .. flags .. " --text " .. vim.fn.shellescape(text)
+		local target = count > 0 and (" " .. count) or ""
+		local cmd = flags .. target .. " --text " .. vim.fn.shellescape(text)
 		vim.fn.jobstart({ "sh", "-c", cmd }, { detach = true })
 	end
 
@@ -114,14 +110,14 @@ local function bind_send_text(lhs, flags, desc)
 	end, { desc = desc })
 end
 
-bind_send_text("<leader>hq", "--jump --execute", "Slime: send, jump and execute")
-bind_send_text("<leader>hw", "--execute", "Slime: send and execute")
-bind_send_text("<leader>hr", "--jump", "Slime: send and jump")
-bind_send_text("<leader>hm", "--jump --no-cancel", "Slime: send, jump, no cancel")
+bind_send_text("<leader>hq", "tmux-slime --jump --execute", "Slime: send, jump and execute")
+bind_send_text("<leader>hw", "tmux-slime --execute", "Slime: send and execute")
+bind_send_text("<leader>hr", "tmux-slime --jump", "Slime: send and jump")
+bind_send_text("<leader>hm", "tmux-slime --jump --no-cancel", "Slime: send, jump, no cancel")
 
 ----------------------------------------------
 
-local cmd = [[hyprctl dispatch 'hl.dsp.focus({ workspace = "1" })' && ~/.archlinux/.config/hypr/bin/paste]]
+local cmd = [[hyprctl dispatch 'hl.dsp.focus({ workspace = "1" })' && hypr-paste]]
 local function send_content(content)
 	vim.fn.setreg("+", content)
 	vim.fn.jobstart(cmd, { detach = true })
@@ -163,3 +159,20 @@ vim.keymap.set("x", "<leader>ao", ':g#^$#normal! "_dd<CR><Cmd>noh<CR>', { desc =
 vim.keymap.set({ "o", "x" }, "iL", "il")
 vim.keymap.set("n", "<leader>a[", "istylua: ignore<Esc>[ ==gcc", { desc = "snippet stylua: ignore", remap = true })
 vim.keymap.set("n", "<leader>a]", "o<C-o>48i-<Esc>==gcc] ", { desc = "snippet separator", remap = true })
+
+vim.keymap.set("n", "<leader>ka", "<cmd>cd ~/.archlinux/<CR>")
+vim.keymap.set("n", "<leader>kb", "<cmd>cd ~/personal/<CR>")
+vim.keymap.set("n", "<leader>kc", "<cmd>cd ~/.projects/<CR>")
+vim.keymap.set("n", "<leader>kd", "<cmd>cd ~/medical/<CR>")
+vim.keymap.set("n", "<leader>ke", "<cmd>cd ~/<CR>")
+vim.keymap.set("n", "<leader>kf", "<cmd>cd ~/.local/share/Trash/files<CR>")
+
+vim.keymap.set("n", "<leader>ja", "<cmd>cd ~/.devries/next.js/docs/01-app<CR>")
+vim.keymap.set("n", "<leader>jb", "<cmd>cd ~/.devries/better-auth/docs/content/docs<CR>")
+vim.keymap.set("n", "<leader>jc", "<cmd>cd ~/.devries/node/doc/api<CR>")
+vim.keymap.set("n", "<leader>jd", "<cmd>cd ~/.devries/prisma/apps/docs/content/docs<CR>")
+vim.keymap.set("n", "<leader>je", "<cmd>cd ~/.devries/react/src/content/reference<CR>")
+vim.keymap.set("n", "<leader>jf", "<cmd>cd ~/.devries/typescript-cheatsheets-react/docs<CR>")
+vim.keymap.set("n", "<leader>jg", "<cmd>cd ~/.devries/mdn/files/en-us/web/javascript<CR>")
+vim.keymap.set("n", "<leader>jh", "<cmd>cd ~/.devries/mdn/files/en-us/web/http<CR>")
+vim.keymap.set("n", "<leader>ji", "<cmd>cd ~/.devries/mdn/files/en-us/web/api<CR>")

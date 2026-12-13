@@ -3,9 +3,9 @@
 ---------------------
 
 local browser = "firefox"
-local tmux = "kitty --class kitty-tmux ~/.archlinux/.config/tmux/bin/open"
+local tmux = "kitty --class kitty-tmux tmux-open"
 local clipboard = "copyq --start-server show"
-local fileManager = "~/.archlinux/.config/yazi/bin/open"
+local fileManager = "yazi-open"
 local player = "mpv"
 
 ------------------------
@@ -105,7 +105,7 @@ hl.config({
 	},
 
 	input = {
-		sensitivity = 0.7,
+		sensitivity = 0.8,
 		touchpad = {
 			natural_scroll = true,
 		},

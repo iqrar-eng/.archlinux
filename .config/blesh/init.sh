@@ -28,8 +28,13 @@ function blerc/vim-mode-hook {
   ble-bind -m vi_nmap -c 'SP n' 'tmux neww npm run dev'
   ble-bind -m vi_nmap -c 'SP l' 'ls -A --color=always --hyperlink=always --group-directories-first'
 
+  ble-sabbrev -i '\i'='yay -S --needed --noconfirm'
+  ble-sabbrev -i '\t'='tmux neww'
+  ble-sabbrev -i '\I'='sudo pacman -S --needed --noconfirm'
+  ble-sabbrev -i '\r'='yay -Rns --noconfirm'
+
   wlp() {
-    wl-copy && hyprctl dispatch 'hl.dsp.focus({ workspace = "1" })' >/dev/null && ~/.config/hypr/bin/paste
+    wl-copy && hyprctl dispatch 'hl.dsp.focus({ workspace = "1" })' >/dev/null && hypr-paste
   }
   ble-bind -m vi_nmap -s 'SP p' 'A | wlp\C-m'
 

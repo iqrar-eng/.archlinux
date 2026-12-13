@@ -2,8 +2,8 @@ local mod = "SHIFT + CTRL + ALT + SUPER + "
 
 -- Switch workspaces with SUPER + [0-9]
 hl.bind("SUPER + 1", hl.dsp.focus({ workspace = 1 }))
-hl.bind("SUPER + 2", hl.dsp.exec_cmd("~/.archlinux/.config/tmux/bin/open"))
-hl.bind("SUPER + 3", hl.dsp.exec_cmd("~/.archlinux/.config/tmux/bin/open --term"))
+hl.bind("SUPER + 2", hl.dsp.exec_cmd("tmux-open"))
+hl.bind("SUPER + 3", hl.dsp.exec_cmd("tmux-open --term"))
 hl.bind("SUPER + 4", hl.dsp.focus({ workspace = 4 }))
 hl.bind("SUPER + 5", hl.dsp.focus({ workspace = 5 }))
 hl.bind("SUPER + 6", hl.dsp.focus({ workspace = 6 }))
@@ -69,26 +69,26 @@ hl.bind(
 	{ locked = true, repeating = true }
 )
 
-hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"), { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl set 5%+"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%-"), { locked = true, repeating = true })
 hl.bind(
 	"SUPER + XF86MonBrightnessUp",
-	hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 100%+"),
+	hl.dsp.exec_cmd("brightnessctl set 100%+"),
 	{ locked = true, repeating = true }
 )
 hl.bind(
 	"SUPER + XF86MonBrightnessDown",
-	hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 100%-"),
+	hl.dsp.exec_cmd("brightnessctl set 0"),
 	{ locked = true, repeating = true }
 )
 hl.bind(
 	"SHIFT + XF86MonBrightnessUp",
-	hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 25%+"),
+	hl.dsp.exec_cmd("brightnessctl set 25%+"),
 	{ locked = true, repeating = true }
 )
 hl.bind(
 	"SHIFT + XF86MonBrightnessDown",
-	hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 25%-"),
+	hl.dsp.exec_cmd("brightnessctl set 25%-"),
 	{ locked = true, repeating = true }
 )
 
@@ -97,7 +97,7 @@ hl.bind(
 local function paste_slot(n)
 	return function()
 		hl.dispatch(hl.dsp.exec_cmd("copyq select " .. n))
-		hl.dispatch(hl.dsp.exec_cmd("~/.archlinux/.config/hypr/bin/paste"))
+		hl.dispatch(hl.dsp.exec_cmd("hypr-paste"))
 	end
 end
 
@@ -105,7 +105,7 @@ hl.bind(mod .. "G", paste_slot(1))
 hl.bind(mod .. "H", paste_slot(2))
 hl.bind(mod .. "I", paste_slot(3))
 
-local cmd = "tmux switch-client -t \"$(tmux display-message -p '#S'):nvim\" && ~/.archlinux/.config/tmux/bin/slime "
+local cmd = "tmux switch-client -t \"$(tmux display-message -p '#S'):nvim\" && tmux-slime "
 hl.bind(mod .. "A", hl.dsp.exec_cmd(cmd .. "--execute --jump"))
 hl.bind(mod .. "B", hl.dsp.exec_cmd(cmd .. "--execute"))
 hl.bind(mod .. "C", hl.dsp.exec_cmd(cmd .. "--jump"))
@@ -116,13 +116,14 @@ hl.bind(
 	hl.dsp.exec_cmd([[
     cmd=$(wl-paste -p)
     { echo "\$ $cmd"; bash -c "$cmd" 2>&1; } | wl-copy
-    ~/.archlinux/.config/hypr/bin/paste
+    hypr-paste
   ]])
 )
 
-hl.bind(mod .. "M", hl.dsp.exec_cmd("~/.archlinux/.config/hypr/bin/toggle-theme"))
+hl.bind(mod .. "M", hl.dsp.exec_cmd("hypr-toggle-theme"))
 hl.bind(mod .. "S", hl.dsp.exec_cmd("pkill -KILL mpg123 || mpg123 --loop -1 -f 2000 ~/.archlinux/Music/do_not_disturb.mp3"))
-hl.bind(mod .. "U", hl.dsp.exec_cmd('[float; size 1100 600] kitty sh -c "nmcli device wifi list ; nmtui-connect"'))
+hl.bind(mod .. "J", hl.dsp.exec_cmd("pkill -x hypridle && notify-send 'Hypridle off' || (hypridle & notify-send 'Hypridle on')"))
+hl.bind(mod .. "U", hl.dsp.exec_cmd([[nmcli device wifi list --rescan yes && hyprctl dispatch 'hl.dsp.exec_cmd("[float; size 1100 600; center] kitty nmtui-connect")']]))
 hl.bind(mod .. "O", hl.dsp.exec_cmd("systemctl poweroff"))
 hl.bind(mod .. "P", hl.dsp.exec_cmd("loginctl terminate-user $USER"))
 hl.bind("XF86Favorites", hl.dsp.exec_cmd("systemctl suspend"))

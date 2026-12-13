@@ -9,12 +9,12 @@ makepkg -si
 cd ..
 rm -rf yay
 
-curl -fsSL https://raw.githubusercontent.com/iqrar-eng/archlinux/main/generated/pacman.packages | sudo pacman -S --needed --noconfirm -
-curl -fsSL https://raw.githubusercontent.com/iqrar-eng/archlinux/main/generated/yay.packages | yay -S --needed --noconfirm -
+curl -fsSL https://raw.githubusercontent.com/iqrar-eng/.archlinux/main/generated/pacman.packages | sudo pacman -S --needed --noconfirm -
+curl -fsSL https://raw.githubusercontent.com/iqrar-eng/.archlinux/main/generated/yay.packages | yay -S --needed --noconfirm -
 
 # ------------------------------------------------
 
-git clone https://github.com/iqrar-eng/archlinux ~/.archlinux
+git clone https://github.com/iqrar-eng/.archlinux ~/.archlinux
 
 pushd "$HOME"
 while IFS= read -r p; do
@@ -52,44 +52,44 @@ xdg-mime default firefox.desktop application/pdf
 
 # ------------------------------------------------
 
-mkdir -p "$HOME/.src"
+mkdir -p "$HOME/.devries"
 
-git -C "$HOME/.src" clone --filter=blob:none --no-checkout https://github.com/prisma/web.git prisma
-git -C "$HOME/.src/prisma" sparse-checkout set --no-cone \
+git -C "$HOME/.devries" clone --filter=blob:none --no-checkout https://github.com/prisma/web.git prisma
+git -C "$HOME/.devries/prisma" sparse-checkout set --no-cone \
   'apps/docs/content/docs/**/*.mdx'
-git -C "$HOME/.src/prisma" checkout
+git -C "$HOME/.devries/prisma" checkout
 
-git -C "$HOME/.src" clone --filter=blob:none --no-checkout https://github.com/better-auth/better-auth.git better-auth
-git -C "$HOME/.src/better-auth" sparse-checkout set --no-cone \
+git -C "$HOME/.devries" clone --filter=blob:none --no-checkout https://github.com/better-auth/better-auth.git better-auth
+git -C "$HOME/.devries/better-auth" sparse-checkout set --no-cone \
   'docs/content/docs/**/*.mdx'
-git -C "$HOME/.src/better-auth" checkout
+git -C "$HOME/.devries/better-auth" checkout
 
-git -C "$HOME/.src" clone --filter=blob:none --no-checkout https://github.com/vercel/next.js.git next.js
-git -C "$HOME/.src/next.js" sparse-checkout set --no-cone \
+git -C "$HOME/.devries" clone --filter=blob:none --no-checkout https://github.com/vercel/next.js.git next.js
+git -C "$HOME/.devries/next.js" sparse-checkout set --no-cone \
   'docs/01-app'
-git -C "$HOME/.src/next.js" checkout
+git -C "$HOME/.devries/next.js" checkout
 
-git -C "$HOME/.src" clone --filter=blob:none --no-checkout https://github.com/nodejs/node.git node
-git -C "$HOME/.src/node" sparse-checkout set --no-cone \
+git -C "$HOME/.devries" clone --filter=blob:none --no-checkout https://github.com/nodejs/node.git node
+git -C "$HOME/.devries/node" sparse-checkout set --no-cone \
   'doc/api'
-git -C "$HOME/.src/node" checkout
+git -C "$HOME/.devries/node" checkout
 
-git -C "$HOME/.src" clone --filter=blob:none --no-checkout https://github.com/mdn/content.git mdn
-git -C "$HOME/.src/mdn" sparse-checkout set --no-cone \
+git -C "$HOME/.devries" clone --filter=blob:none --no-checkout https://github.com/mdn/content.git mdn
+git -C "$HOME/.devries/mdn" sparse-checkout set --no-cone \
   'files/en-us/web/api' \
   'files/en-us/web/http' \
   'files/en-us/web/javascript'
-git -C "$HOME/.src/mdn" checkout
+git -C "$HOME/.devries/mdn" checkout
 
-git -C "$HOME/.src" clone --filter=blob:none --no-checkout https://github.com/reactjs/react.dev.git react
-git -C "$HOME/.src/react" sparse-checkout set --no-cone \
+git -C "$HOME/.devries" clone --filter=blob:none --no-checkout https://github.com/reactjs/react.dev.git react
+git -C "$HOME/.devries/react" sparse-checkout set --no-cone \
   'src/content/reference'
-git -C "$HOME/.src/react" checkout
+git -C "$HOME/.devries/react" checkout
 
-git -C "$HOME/.src" clone --filter=blob:none --no-checkout https://github.com/typescript-cheatsheets/react.git typescript-cheatsheets-react
-git -C "$HOME/.src/typescript-cheatsheets-react" sparse-checkout set --no-cone \
+git -C "$HOME/.devries" clone --filter=blob:none --no-checkout https://github.com/typescript-cheatsheets/react.git typescript-cheatsheets-react
+git -C "$HOME/.devries/typescript-cheatsheets-react" sparse-checkout set --no-cone \
   'docs'
-git -C "$HOME/.src/typescript-cheatsheets-react" checkout
+git -C "$HOME/.devries/typescript-cheatsheets-react" checkout
 
 # ------------------------------------------------
 

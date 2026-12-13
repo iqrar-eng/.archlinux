@@ -4,8 +4,8 @@ curl https://raw.githubusercontent.com/CogentRedTester/mpv-scripts/refs/heads/ma
   -o ~/.archlinux/.config/mpv/scripts/keep-session.lua
 
 curl https://raw.githubusercontent.com/Shallow-Seek/fazif.yazi/refs/heads/main/fazifrg \
-  -o ~/.archlinux/.config/tmux/bin/fazifrg
-chmod +x ~/.archlinux/.config/tmux/bin/fazifrg
+  -o ~/.local/bin/tmux-fazifrg
+chmod +x ~/.local/bin/tmux-fazifrg
 
 ya pkg upgrade --discard
-nvim --headless "+Lazy! sync" +qa
+nvim --headless "+Lazy! sync" "+qa"

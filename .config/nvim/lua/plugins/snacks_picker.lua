@@ -273,6 +273,9 @@ return {
 		},
 		-- stylua: ignore
 		keys = {
+      { "<leader><space>", LazyVim.pick("files", { root = false }), desc = "Find Files (cwd)" },
+      { "<leader>/", LazyVim.pick("live_grep", { root = false }), desc = "Grep (cwd)" },
+
 		  { "<leader>g_s", function() Snacks.picker.git_diff({ staged = false, group = true }) end, desc = "Git Status" },
 		  { "<leader>aY", function() Snacks.picker.harpoon() end, desc = "harpoon Picker" },
 		  { "<leader>aQ", function() Snacks.picker.harpoon({ harpoon_list = "quickfix" }) end, desc = "harpoon Picker (quickfix)" },
@@ -280,50 +283,5 @@ return {
 		  { "<leader>aA", function() require("aerial").snacks_picker() end, desc = "aerial picker" },
 		  { "<leader>aG",  function() Snacks.picker()                 end, desc = "All Pickers"     },
 		},
-		config = function(_, opts)
-			require("snacks").setup(opts)
-
-			local function register(prefix, entries)
-				for i, entry in ipairs(entries) do
-					local path, desc = entry[1], entry[2] or entry[1]
-					local alphabet = string.char(string.byte("a") + i - 1)
-					local function run(picker)
-						return function()
-							LazyVim.pick(picker, { cwd = vim.fn.expand(path) })()
-						end
-					end
-
-					vim.keymap.set({ "n", "x" }, prefix .. alphabet, run("files"), { desc = "Find " .. desc })
-					vim.keymap.set("n", prefix .. alphabet:upper(), run("grep"), { desc = "Grep " .. desc })
-					vim.keymap.set(
-						{ "n", "x" },
-						prefix .. "<C-" .. alphabet .. ">",
-						run("grep_word"),
-						{ desc = "grep_word " .. desc }
-					)
-				end
-			end
-
-			register("<leader>k", {
-				{ "~/.archlinux" },
-				{ "~/.src/better-auth/docs/content/docs", "better-auth" },
-				{ "~/.archlinux/.config/nvim", "nvim" },
-				{ "~/.src/prisma/apps/docs/content/docs", "prisma" },
-				{ "~/.local/share/Trash/files", "trash" },
-				{ "~" },
-				{ "~/.src/react/src/content/reference", "react" },
-				{ "~/.src/mdn/files/en-us/web/http", "mdn http" },
-				{ "~/.src/mdn/files/en-us/web/api", "mdn api" },
-				{ "~/.src/mdn/files/en-us/web/javascript", "mdn javascript" },
-				{ "~/.src/typescript-cheatsheets-react/docs", "typescript-cheatsheets-react" },
-				{ "~/.local/share/nvim/lazy/", "lazy" },
-				{ "~/medical" },
-				{ "~/.src/next.js/docs/01-app", "next.js" },
-				{ "~/.src/node/doc/api", "node" },
-				{ "~/personal" },
-				{ "~/projects/" },
-				{ "~/.local/share/nvim/lazy/LazyVim", "lazyVim" },
-			})
-		end,
 	},
 }

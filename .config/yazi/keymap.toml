@@ -2,57 +2,80 @@
 [mgr]
 
 prepend_keymap = [
+  { on = [ "<Space>", "s" ], run = 'search_do --via=fd --args="-HL -tf"', desc = "fd -tf" },
+  { on = [ "<Space>", "S" ], run  = 'search_do --via=fd --args="-H -td"', desc = "fd -td" },
+
+  { on = "<Tab>", run = [ "toggle", "arrow 1" ], desc = "Toggle the current selection state" },
+  { on = "<S-Tab>", run = [ "toggle", "arrow -1" ], desc = "Toggle the current selection state" },
+
+  { on = "^", run = "spot", desc = "Spot hovered file" },
+
+  { on  = "<C-PageUp>", run = "plugin goto-sibling -- prev", desc = "Go to the previous sibling folder"},
+  { on  = "<C-PageDown>", run = "plugin goto-sibling -- next", desc = "Go to the next sibling folder"},
+
+  { on = [ "1" ], run = "plugin relative-motions 1", desc = "Move in relative steps" },
+  { on = [ "2" ], run = "plugin relative-motions 2", desc = "Move in relative steps" },
+  { on = [ "3" ], run = "plugin relative-motions 3", desc = "Move in relative steps" },
+  { on = [ "4" ], run = "plugin relative-motions 4", desc = "Move in relative steps" },
+  { on = [ "5" ], run = "plugin relative-motions 5", desc = "Move in relative steps" },
+  { on = [ "6" ], run = "plugin relative-motions 6", desc = "Move in relative steps" },
+  { on = [ "7" ], run = "plugin relative-motions 7", desc = "Move in relative steps" },
+  { on = [ "8" ], run = "plugin relative-motions 8", desc = "Move in relative steps" },
+  { on = [ "9" ], run = "plugin relative-motions 9", desc = "Move in relative steps" },
+
+  { on = "<A-1>", run = "tab_switch 0", desc = "Switch to first tab" },
+  { on = "<A-2>", run = "tab_switch 1", desc = "Switch to second tab" },
+  { on = "<A-3>", run = "tab_switch 2", desc = "Switch to third tab" },
+  { on = "<A-4>", run = "tab_switch 3", desc = "Switch to fourth tab" },
+  { on = "<A-5>", run = "tab_switch 4", desc = "Switch to fifth tab" },
+  { on = "<A-6>", run = "tab_switch 5", desc = "Switch to sixth tab" },
+  { on = "<A-7>", run = "tab_switch 6", desc = "Switch to seventh tab" },
+  { on = "<A-8>", run = "tab_switch 7", desc = "Switch to eighth tab" },
+  { on = "<A-9>", run = "tab_switch 8", desc = "Switch to ninth tab" },
+
+  # ------------------------------------------------
+
+  { on = [ "Z" ], run = 'shell --block -- sel=$(fzf --walker=dir,hidden) && ya emit cd "$PWD/$sel"', desc = "Find Dirs (Root Dir)" },
+
+  { on = [ "<Space>", "," ], run = 'shell -- ya emit cd "$(yazi-root-dir)"', desc = "cd (Root Dir)" },
+  { on = [ "<Space>", "<Space>" ], run = 'shell --block -- cd "$(yazi-root-dir)" && sel=$(fzf) && ya emit reveal "$PWD/$sel"', desc = "Find Files (Root Dir)" },
+  { on = [ "<Space>", "/" ], run = 'shell --block -- cd "$(yazi-root-dir)" && sel=$(fzf --walker=dir,hidden) && ya emit cd "$PWD/$sel"', desc = "Find Dirs (Root Dir)" },
+
+  { on = [ "<Space>", "a" ], run = "cd ~/.archlinux", desc = "Go to .archlinux" },
+  { on = [ "<Space>", "A" ], run = 'shell --block -- cd ~/.archlinux && sel=$(fzf) && ya emit reveal "$PWD/$sel"', desc = "Find Files (~/.archlinux)" },
+  { on = [ "<Space>", "<C-a>" ], run = 'shell --block -- cd ~/.archlinux && sel=$(fzf --walker=dir,hidden) && ya emit cd "$PWD/$sel"', desc = "Find Dirs (~/.archlinux)" },
+
+  { on = [ "<Space>", "b" ], run = "cd ~/personal", desc = "Go to personal" },
+  { on = [ "<Space>", "B" ], run = 'shell --block -- cd ~/personal && sel=$(fzf) && ya emit reveal "$PWD/$sel"', desc = "Find Files (~/personal)" },
+  { on = [ "<Space>", "<C-b>" ], run = 'shell --block -- cd ~/personal && sel=$(fzf --walker=dir,hidden) && ya emit cd "$PWD/$sel"', desc = "Find Dirs (~/personal)" },
+
+  { on = [ "<Space>", "c" ], run = "cd ~/.projects", desc = "Go to .projects" },
+  { on = [ "<Space>", "C" ], run = 'shell --block -- cd ~/.projects && sel=$(fzf) && ya emit reveal "$PWD/$sel"', desc = "Find Files (~/.projects)" },
+  { on = [ "<Space>", "<C-c>" ], run = 'shell --block -- cd ~/.projects && sel=$(fzf --walker=dir,hidden) && ya emit cd "$PWD/$sel"', desc = "Find Dirs (~/.projects)" },
+
+  { on = [ "<Space>", "d" ], run = "cd ~/medical", desc = "Go to medical" },
+  { on = [ "<Space>", "D" ], run = 'shell --block -- cd ~/medical && sel=$(fzf) && ya emit reveal "$PWD/$sel"', desc = "Find Files (~/medical)" },
+  { on = [ "<Space>", "<C-d>" ], run = 'shell --block -- cd ~/medical && sel=$(fzf --walker=dir,hidden) && ya emit cd "$PWD/$sel"', desc = "Find Dirs (~/medical)" },
+
+  { on = [ "<Space>", "E" ], run = 'shell --block -- cd ~ && sel=$(fzf) && ya emit reveal "$PWD/$sel"', desc = "Find Files ~" },
+  { on = [ "<Space>", "<C-e>" ], run = 'shell --block -- cd ~ && sel=$(fzf --walker=dir,hidden) && ya emit cd "$PWD/$sel"', desc = "Find Dirs ~" },
+
+  { on = [ "<Space>", "f" ], run = "cd /run/media/iqrar/IQRAR_USB/", desc = "Go to IQRAR_USB" },
+  { on = [ "<Space>", "F" ], run = 'shell --block -- cd /run/media/iqrar/IQRAR_USB/ && sel=$(fzf) && ya emit reveal "$PWD/$sel"', desc = "Find Files (IQRAR_USB)" },
+  { on = [ "<Space>", "<C-f>" ], run = 'shell --block -- cd /run/media/iqrar/IQRAR_USB/ && sel=$(fzf --walker=dir,hidden) && ya emit cd "$PWD/$sel"', desc = "Find Dirs (IQRAR_USB)" },
+
+  # ------------------------------------------------
+
   # https://github.com/boydaihungst/gvfs.yazi
-{ on = [ "M", "m" ], run = "plugin gvfs -- select-then-mount --jump", desc = "Select device to mount and jump to its mount point" },
-{ on = [ "M", "R" ], run = "plugin gvfs -- remount-current-cwd-device", desc = "Remount device under cwd" },
-{ on = [ "M", "u" ], run = "plugin gvfs -- select-then-unmount", desc = "Select device then unmount" },
-{ on = [ "M", "U" ], run = "plugin gvfs -- select-then-unmount --eject", desc = "Select device then eject" },
-{ on = [ "M", "a" ], run = "plugin gvfs -- add-mount", desc = "Add a GVFS mount URI" },
-{ on = [ "M", "e" ], run = "plugin gvfs -- edit-mount", desc = "Edit a GVFS mount URI" },
-{ on = [ "M", "r" ], run = "plugin gvfs -- remove-mount", desc = "Remove a GVFS mount URI" },
-{ on = [ "g", "m" ], run = "plugin gvfs -- jump-to-device", desc = "Select device then jump to its mount point" },
-{ on = [ "`", "`" ], run = "plugin gvfs -- jump-back-prev-cwd", desc = "Jump back to the position before jumped to device" },
-{ on = [ "M", "t" ], run = "plugin gvfs -- automount-when-cd", desc = "Enable automount when cd to device under cwd" },
-{ on = [ "M", "T" ], run = "plugin gvfs -- automount-when-cd --disabled", desc = "Disable automount when cd to device under cwd" },
-
-{ on = [ "<Space>", "r" ], run = 'shell -- ya emit cd "$(git rev-parse --show-toplevel)"', desc = "git rev-parse --show-toplevel" },
-{ on = [ "<Space>", "u" ], run = "cd /run/media/iqrar/IQRAR_USB/", desc = "Go to IQRAR_USB: phone" },
-{ on = [ "<Space>", "a" ], run = "cd ~/.archlinux", desc = "Go to .archlinux" },
-{ on = [ "<Space>", "l" ], run = "cd ~/.local/share", desc = "Go to .local/share" },
-{ on = [ "<Space>", "q" ], run = "cd ~/.projects", desc = "Go to .projects" },
-{ on = [ "<Space>", "s" ], run = "cd ~/.src", desc = "Go to .src" },
-{ on = [ "<Space>", "h" ], run = "cd ~/hw", desc = "Go to personal" },
-{ on = [ "<Space>", "m" ], run = "cd ~/medical", desc = "Go to medical" },
-{ on = [ "<Space>", "p" ], run = "cd ~/personal", desc = "Go to personal" },
-
-{ on = [ "<Space>", "f" ], run = 'search_do --via=fd --args="-HL -tf"', desc = "fd -tf" },
-{ on = [ "<Space>", "d" ], run  = 'search_do --via=fd --args="-H -td"', desc = "fd -td" },
-
-{ on = "<Tab>", run = [ "toggle", "arrow 1" ], desc = "Toggle the current selection state" },
-{ on = "<S-Tab>", run = [ "toggle", "arrow -1" ], desc = "Toggle the current selection state" },
-
-{ on = "^", run = "spot", desc = "Spot hovered file" },
-
-{ on  = "<C-PageUp>", run = "plugin goto-sibling -- prev", desc = "Go to the previous sibling folder"},
-{ on  = "<C-PageDown>", run = "plugin goto-sibling -- next", desc = "Go to the next sibling folder"},
-
-{ on = [ "1" ], run = "plugin relative-motions 1", desc = "Move in relative steps" },
-{ on = [ "2" ], run = "plugin relative-motions 2", desc = "Move in relative steps" },
-{ on = [ "3" ], run = "plugin relative-motions 3", desc = "Move in relative steps" },
-{ on = [ "4" ], run = "plugin relative-motions 4", desc = "Move in relative steps" },
-{ on = [ "5" ], run = "plugin relative-motions 5", desc = "Move in relative steps" },
-{ on = [ "6" ], run = "plugin relative-motions 6", desc = "Move in relative steps" },
-{ on = [ "7" ], run = "plugin relative-motions 7", desc = "Move in relative steps" },
-{ on = [ "8" ], run = "plugin relative-motions 8", desc = "Move in relative steps" },
-{ on = [ "9" ], run = "plugin relative-motions 9", desc = "Move in relative steps" },
-
-{ on = "<A-1>", run = "tab_switch 0", desc = "Switch to first tab" },
-{ on = "<A-2>", run = "tab_switch 1", desc = "Switch to second tab" },
-{ on = "<A-3>", run = "tab_switch 2", desc = "Switch to third tab" },
-{ on = "<A-4>", run = "tab_switch 3", desc = "Switch to fourth tab" },
-{ on = "<A-5>", run = "tab_switch 4", desc = "Switch to fifth tab" },
-{ on = "<A-6>", run = "tab_switch 5", desc = "Switch to sixth tab" },
-{ on = "<A-7>", run = "tab_switch 6", desc = "Switch to seventh tab" },
-{ on = "<A-8>", run = "tab_switch 7", desc = "Switch to eighth tab" },
-{ on = "<A-9>", run = "tab_switch 8", desc = "Switch to ninth tab" },
+  { on = [ "M", "m" ], run = "plugin gvfs -- select-then-mount --jump", desc = "Select device to mount and jump to its mount point" },
+  { on = [ "M", "R" ], run = "plugin gvfs -- remount-current-cwd-device", desc = "Remount device under cwd" },
+  { on = [ "M", "u" ], run = "plugin gvfs -- select-then-unmount", desc = "Select device then unmount" },
+  { on = [ "M", "U" ], run = "plugin gvfs -- select-then-unmount --eject", desc = "Select device then eject" },
+  { on = [ "M", "a" ], run = "plugin gvfs -- add-mount", desc = "Add a GVFS mount URI" },
+  { on = [ "M", "e" ], run = "plugin gvfs -- edit-mount", desc = "Edit a GVFS mount URI" },
+  { on = [ "M", "r" ], run = "plugin gvfs -- remove-mount", desc = "Remove a GVFS mount URI" },
+  { on = [ "g", "m" ], run = "plugin gvfs -- jump-to-device", desc = "Select device then jump to its mount point" },
+  { on = [ "`", "`" ], run = "plugin gvfs -- jump-back-prev-cwd", desc = "Jump back to the position before jumped to device" },
+  { on = [ "M", "t" ], run = "plugin gvfs -- automount-when-cd", desc = "Enable automount when cd to device under cwd" },
+  { on = [ "M", "T" ], run = "plugin gvfs -- automount-when-cd --disabled", desc = "Disable automount when cd to device under cwd" },
 ]

@@ -29,7 +29,6 @@ return {
 		event = "VeryLazy",
 		opts = {
 			sort = { "local", "order", "desc", "alphanum", "mod" },
-			triggers = { { "<auto>", mode = "nisotc" } },
 		},
 		keys = {
 			{
