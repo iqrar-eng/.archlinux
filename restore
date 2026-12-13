@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+pkill -x hypridle && notify-send 'Hypridle off' || (hypridle & notify-send 'Hypridle on')
+
 # https://github.com/jguer/yay#installation
 sudo pacman -S --needed git base-devel
 git clone https://aur.archlinux.org/yay.git
@@ -90,6 +92,8 @@ git -C "$HOME/.devries" clone --filter=blob:none --no-checkout https://github.co
 git -C "$HOME/.devries/typescript-cheatsheets-react" sparse-checkout set --no-cone \
   'docs'
 git -C "$HOME/.devries/typescript-cheatsheets-react" checkout
+
+pkill -x hypridle && notify-send 'Hypridle off' || (hypridle & notify-send 'Hypridle on')
 
 # ------------------------------------------------
 

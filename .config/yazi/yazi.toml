@@ -21,36 +21,3 @@ sort_by      	 = "desc"
 play = [
 	{ run = "mpv %s", desc = "mpv", orphan = true },
 ]
-
-[plugin]
-prepend_preloaders = [
-  # Do not preload files in mounted locations:
-  # Environment variable won't work here.
-  # Using absolute path instead.
-  { url = "/run/user/1000/gvfs/**/*", run = "noop" },
-
-  # For mounted hard disk/drive
-  { url = "/run/media/iqrar/**/*", run = "noop" },
-
-  # You can also use glob pattern to match paths
-  { url = "/run/user/*/gvfs/google-drive:host=gmail.com,user=*/**/*", run = "noop", prio = "high" },
-  { url = "/run/user/*/gvfs/google-drive:host=gmail.com,user=*/**/*/", run = "noop", prio = "high" },
-]
-prepend_previewers = [
-  # Allow to preview folder.
-  { url = "*/", run = "folder" },
-
-  # Do not previewing files in mounted locations.
-  # Uncomment the line below to allow previewing text files.
-  { mime = "{text/*,application/x-subrip}", run = "code" },
-
-  # Using absolute path.
-  { url = "/run/user/1000/gvfs/**/*", run = "noop" },
-
-  # For mounted hard disk/drive.
-  { url = "/run/media/iqrar/**/*", run = "noop" },
-
-  # You can also use glob pattern to match paths
-  { url = "/run/user/*/gvfs/google-drive:host=gmail.com,user=*/**/*", run = "noop", prio = "high" },
-  { url = "/run/user/*/gvfs/google-drive:host=gmail.com,user=*/**/*/", run = "noop", prio = "high" },
-]
