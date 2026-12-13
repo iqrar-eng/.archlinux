@@ -1,3 +1,4 @@
+7zip
 amd-ucode
 base
 base-devel
@@ -15,17 +16,18 @@ efibootmgr
 exfatprogs
 eza
 fd
-firefox
 fzf
 ghostscript
 git
 github-cli
+go
 grim
 gst-plugin-pipewire
 gvfs-gphoto2
 gvfs-mtp
 gvfs-smb
 htop
+hypridle
 hyprland
 imagemagick
 jq
@@ -33,6 +35,7 @@ keyd
 kitty
 libnotify
 libpulse
+libreoffice-fresh
 linux
 linux-firmware
 make
@@ -54,11 +57,13 @@ pipewire
 pipewire-alsa
 pipewire-jack
 pipewire-pulse
+pnpm
 polkit-kde-agent
 poppler
 power-profiles-daemon
 python-gobject
 python-pip
+qbittorrent
 qt5-wayland
 qt6-wayland
 resvg
@@ -67,6 +72,7 @@ rust
 slurp
 smartmontools
 sof-firmware
+sshfs
 starship
 sudo
 tesseract-data-eng
@@ -76,7 +82,6 @@ ttf-jetbrains-mono-nerd
 ttf-nerd-fonts-symbols
 unzip
 usbutils
-uv
 uwsm
 vim
 vulkan-radeon
@@ -90,5 +95,7 @@ xdg-utils
 xf86-video-amdgpu
 xf86-video-ati
 yazi
+yt-dlp
 zoxide
 zram-generator
+zsh

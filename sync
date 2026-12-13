@@ -22,6 +22,8 @@ pacman -Qqem >"$HOME/.archlinux/generated/yay.packages"
 
 # ------------------------------------------------
 
+pkill -x hypridle && notify-send 'Hypridle off' || (hypridle & notify-send 'Hypridle on')
+
 yay -Syu --noconfirm              # full system + AUR upgrade
 yay -Rns $(yay -Qtdq) --noconfirm # remove orphaned packages
 yay -Sc --noconfirm               # clean package cache
@@ -65,3 +67,5 @@ if [ -e "$MTP" ] || gio mount "$(gio mount -li | grep -m1 -oP 'activation_root=\
   rm -rf "$MTP/Internal storage/personal"
   cp -r "$HOME/personal" "$MTP/Internal storage"
 fi
+
+pkill -x hypridle && notify-send 'Hypridle off' || (hypridle & notify-send 'Hypridle on')

@@ -176,3 +176,27 @@ vim.keymap.set("n", "<leader>jf", "<cmd>cd ~/.devries/typescript-cheatsheets-rea
 vim.keymap.set("n", "<leader>jg", "<cmd>cd ~/.devries/mdn/files/en-us/web/javascript<CR>")
 vim.keymap.set("n", "<leader>jh", "<cmd>cd ~/.devries/mdn/files/en-us/web/http<CR>")
 vim.keymap.set("n", "<leader>ji", "<cmd>cd ~/.devries/mdn/files/en-us/web/api<CR>")
+
+vim.keymap.set({ "n", "x" }, "<leader>g_y", function()
+  Snacks.gitbrowse({
+    what = "raw",
+    notify = false,
+    url_patterns = { ["github%.com"] = { raw = "/{branch}/{file}" } },
+    open = function(url)
+      vim.ui.open((url:gsub("^https://github%.com/", "https://raw.githubusercontent.com/")))
+    end,
+  })
+end, { desc = "Git Browse (open raw)" })
+
+vim.keymap.set({ "n", "x" }, "<leader>g_Y", function()
+  Snacks.gitbrowse({
+    what = "raw",
+    notify = false,
+    url_patterns = { ["github%.com"] = { raw = "/{branch}/{file}" } },
+    open = function(url)
+      local raw = url:gsub("^https://github%.com/", "https://raw.githubusercontent.com/")
+      vim.fn.setreg("+", raw)
+      vim.notify("Copied: " .. raw)
+    end,
+  })
+end, { desc = "Git Browse (copy raw)" })

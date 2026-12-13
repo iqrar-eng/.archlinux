@@ -16,8 +16,8 @@
 .config/yazi/init.lua
 .config/yazi/keymap.toml
 .config/yazi/package.toml
-.config/yazi/plugins/parent-arrow.yazi
 .config/yazi/theme.toml
 .config/yazi/yazi.toml
 .gitconfig
+.local/bin
 .local/share/applications/yazi.desktop

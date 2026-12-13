@@ -10,8 +10,8 @@ prepend_keymap = [
 
   { on = "^", run = "spot", desc = "Spot hovered file" },
 
-  { on  = "<C-PageUp>", run = "plugin goto-sibling -- prev", desc = "Go to the previous sibling folder"},
-  { on  = "<C-PageDown>", run = "plugin goto-sibling -- next", desc = "Go to the next sibling folder"},
+  { on  = "<C-PageUp>", run = "plugin goto-sibling -- prev", desc = "cd previous sibling folder"},
+  { on  = "<C-PageDown>", run = "plugin goto-sibling -- next", desc = "cd next sibling folder"},
 
   { on = [ "1" ], run = "plugin relative-motions 1", desc = "Move in relative steps" },
   { on = [ "2" ], run = "plugin relative-motions 2", desc = "Move in relative steps" },
@@ -41,26 +41,26 @@ prepend_keymap = [
   { on = [ "<Space>", "<Space>" ], run = 'shell --block -- cd "$(yazi-root-dir)" && sel=$(fzf) && ya emit reveal "$PWD/$sel"', desc = "Find Files (Root Dir)" },
   { on = [ "<Space>", "/" ], run = 'shell --block -- cd "$(yazi-root-dir)" && sel=$(fzf --walker=dir,hidden) && ya emit cd "$PWD/$sel"', desc = "Find Dirs (Root Dir)" },
 
-  { on = [ "<Space>", "a" ], run = "cd ~/.archlinux", desc = "Go to .archlinux" },
+  { on = [ "<Space>", "a" ], run = "cd ~/.archlinux", desc = "cd ~/.archlinux" },
   { on = [ "<Space>", "A" ], run = 'shell --block -- cd ~/.archlinux && sel=$(fzf) && ya emit reveal "$PWD/$sel"', desc = "Find Files (~/.archlinux)" },
   { on = [ "<Space>", "<C-a>" ], run = 'shell --block -- cd ~/.archlinux && sel=$(fzf --walker=dir,hidden) && ya emit cd "$PWD/$sel"', desc = "Find Dirs (~/.archlinux)" },
 
-  { on = [ "<Space>", "b" ], run = "cd ~/personal", desc = "Go to personal" },
+  { on = [ "<Space>", "b" ], run = "cd ~/personal", desc = "cd ~/personal" },
   { on = [ "<Space>", "B" ], run = 'shell --block -- cd ~/personal && sel=$(fzf) && ya emit reveal "$PWD/$sel"', desc = "Find Files (~/personal)" },
   { on = [ "<Space>", "<C-b>" ], run = 'shell --block -- cd ~/personal && sel=$(fzf --walker=dir,hidden) && ya emit cd "$PWD/$sel"', desc = "Find Dirs (~/personal)" },
 
-  { on = [ "<Space>", "c" ], run = "cd ~/.projects", desc = "Go to .projects" },
+  { on = [ "<Space>", "c" ], run = "cd ~/.projects", desc = "cd ~/.projects" },
   { on = [ "<Space>", "C" ], run = 'shell --block -- cd ~/.projects && sel=$(fzf) && ya emit reveal "$PWD/$sel"', desc = "Find Files (~/.projects)" },
   { on = [ "<Space>", "<C-c>" ], run = 'shell --block -- cd ~/.projects && sel=$(fzf --walker=dir,hidden) && ya emit cd "$PWD/$sel"', desc = "Find Dirs (~/.projects)" },
 
-  { on = [ "<Space>", "d" ], run = "cd ~/medical", desc = "Go to medical" },
+  { on = [ "<Space>", "d" ], run = "cd ~/medical", desc = "cd ~/medical" },
   { on = [ "<Space>", "D" ], run = 'shell --block -- cd ~/medical && sel=$(fzf) && ya emit reveal "$PWD/$sel"', desc = "Find Files (~/medical)" },
   { on = [ "<Space>", "<C-d>" ], run = 'shell --block -- cd ~/medical && sel=$(fzf --walker=dir,hidden) && ya emit cd "$PWD/$sel"', desc = "Find Dirs (~/medical)" },
 
   { on = [ "<Space>", "E" ], run = 'shell --block -- cd ~ && sel=$(fzf) && ya emit reveal "$PWD/$sel"', desc = "Find Files ~" },
   { on = [ "<Space>", "<C-e>" ], run = 'shell --block -- cd ~ && sel=$(fzf --walker=dir,hidden) && ya emit cd "$PWD/$sel"', desc = "Find Dirs ~" },
 
-  { on = [ "<Space>", "f" ], run = "cd /run/media/iqrar/IQRAR_USB/", desc = "Go to IQRAR_USB" },
+  { on = [ "<Space>", "f" ], run = "cd /run/media/iqrar/IQRAR_USB/", desc = "cd /run/media/iqrar/IQRAR_USB/" },
   { on = [ "<Space>", "F" ], run = 'shell --block -- cd /run/media/iqrar/IQRAR_USB/ && sel=$(fzf) && ya emit reveal "$PWD/$sel"', desc = "Find Files (IQRAR_USB)" },
   { on = [ "<Space>", "<C-f>" ], run = 'shell --block -- cd /run/media/iqrar/IQRAR_USB/ && sel=$(fzf --walker=dir,hidden) && ya emit cd "$PWD/$sel"', desc = "Find Dirs (IQRAR_USB)" },
 
