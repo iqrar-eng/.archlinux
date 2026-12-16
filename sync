@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
 
-pkill -x hypridle && notify-send 'Hypridle off' || (hypridle & notify-send 'Hypridle on')
+pkill -x hypridle && notify-send 'Hypridle off' || (
+  hypridle &
+  notify-send 'Hypridle on'
+)
 
 repos=(
   "$HOME/hw"
   "$HOME/.archlinux"
-  "$HOME/personal/profile"
+  "$HOME/personal/profiles"
 )
 for repo in "${repos[@]}"; do
   printf "\n==> %s\n" "$repo"
@@ -14,22 +17,34 @@ for repo in "${repos[@]}"; do
   git -C "$repo" push origin main
 done
 
+# ------------------------------------------------
+
+dirs=(
+  "personal"
+  "patient"
+)
+
 USB="/run/media/iqrar/IQRAR_USB"
 if [ -e "$USB" ] || udisksctl mount -b "/dev/disk/by-label/IQRAR_USB"; then
-  rm -rf "$USB/personal"
-  cp -r "$HOME/personal" "$USB"
+  for d in "${dirs[@]}"; do
+    rm -rf "$USB/$d"
+    cp -r "$HOME/$d" "$USB"
+  done
 fi
 
 MTP=$(find "/run/user/1000/gvfs/" -maxdepth 1 -iname 'mtp:host=*')
-if [ -e "$MTP" ] || gio mount "$(gio mount -li | grep -m1 -oP 'activation_root=\Kmtp://\S+')"; then
+if [ -e "$MTP" ] || { gio mount "$(gio mount -li | grep -m1 -oP 'activation_root=\Kmtp://\S+')" && MTP=$(find "/run/user/1000/gvfs/" -maxdepth 1 -iname 'mtp:host=*'); }; then
   echo "MTP accessible..."
-  rm -rf "$MTP/Internal storage/personal"
-  cp -r "$HOME/personal" "$MTP/Internal storage"
+  for d in "${dirs[@]}"; do
+    rm -rf "$MTP/Internal storage/$d"
+    cp -r "$HOME/$d" "$MTP/Internal storage"
+  done
 fi
 
-yay -Syu --noconfirm              # full system + AUR upgrade
-yay -Rns $(yay -Qtdq) --noconfirm # remove orphaned packages
-yay -Sc --noconfirm               # clean package cache
+# ------------------------------------------------
+
+yay -Syu --noconfirm                      # full system + AUR upgrade
+yay -Yc --noconfirm; yay -Sc --noconfirm  # remove orphans, then clean package cache
 
 roots=(
   ~/.devries
@@ -59,9 +74,11 @@ fd -H -t l -E 'archlinux/*' . "$HOME" | while IFS= read -r f; do
   echo "$f"
 done | sed "s|^$HOME/||" | sort >"$HOME/.archlinux/generated/symlinks"
 
-pacman -Qqen >"$HOME/.archlinux/generated/pacman.packages"
-pacman -Qqem >"$HOME/.archlinux/generated/yay.packages"
+pacman -Qqe >"$HOME/.archlinux/generated/packages"
 
 ~/.archlinux/util/common
 
-pkill -x hypridle && notify-send 'Hypridle off' || (hypridle & notify-send 'Hypridle on')
+pkill -x hypridle && notify-send 'Hypridle off' || (
+  hypridle &
+  notify-send 'Hypridle on'
+)

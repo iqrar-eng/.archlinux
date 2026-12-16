@@ -3,15 +3,19 @@
 MY_ID=123456
 
 open_in_yazi() {
-  local dir=$1
-  [ -d "$dir" ] || dir=$(dirname "$1")
-  ya emit-to "$MY_ID" tab_create "$dir" && { [ -d "$1" ] || ya emit-to "$MY_ID" reveal "$1"; }
+  local target dir
+  target=$(realpath -- "$1") || return 1
+  dir=$target
+  [ -d "$dir" ] || dir=$(dirname -- "$target")
+  ya emit-to "$MY_ID" tab_create "$dir" && { [ -d "$target" ] || ya emit-to "$MY_ID" reveal "$target"; }
 }
 
 if open_in_yazi "$1" 2>/dev/null; then
   for p in "${@:2}"; do open_in_yazi "$p"; done
 else
-  kitty --class kitty-yazi -e env SESSION_AUTOSAVE=1 yazi --client-id "$MY_ID" "$@"
+  paths=()
+  for p in "$@"; do paths+=("$(realpath -- "$p")"); done
+  kitty --class kitty-yazi -e env SESSION_AUTOSAVE=1 yazi --client-id "$MY_ID" "${paths[@]}"
 fi
 
 hyprctl dispatch 'hl.dsp.focus({ workspace = "5" })' >/dev/null

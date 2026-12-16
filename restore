@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 
-pkill -x hypridle && notify-send 'Hypridle off' || (hypridle & notify-send 'Hypridle on')
+pkill -x hypridle && notify-send 'Hypridle off' || (
+  hypridle &
+  notify-send 'Hypridle on'
+)
 
 # https://github.com/jguer/yay#installation
 sudo pacman -S --needed git base-devel
@@ -11,8 +14,7 @@ makepkg -si
 cd ..
 rm -rf yay
 
-curl -fsSL https://raw.githubusercontent.com/iqrar-eng/.archlinux/main/generated/pacman.packages | sudo pacman -S --needed --noconfirm -
-curl -fsSL https://raw.githubusercontent.com/iqrar-eng/.archlinux/main/generated/yay.packages | yay -S --needed --noconfirm -
+curl -fsSL https://raw.githubusercontent.com/iqrar-eng/.archlinux/main/generated/packages | xargs yay -Syu --needed --noconfirm
 
 # ------------------------------------------------
 
@@ -93,9 +95,12 @@ git -C "$HOME/.devries/typescript-cheatsheets-react" sparse-checkout set --no-co
   'docs'
 git -C "$HOME/.devries/typescript-cheatsheets-react" checkout
 
-pkill -x hypridle && notify-send 'Hypridle off' || (hypridle & notify-send 'Hypridle on')
-
 # ------------------------------------------------
+
+pkill -x hypridle && notify-send 'Hypridle off' || (
+  hypridle &
+  notify-send 'Hypridle on'
+)
 
 echo "done 100%"
 

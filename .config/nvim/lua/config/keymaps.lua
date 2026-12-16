@@ -163,9 +163,10 @@ vim.keymap.set("n", "<leader>a]", "o<C-o>48i-<Esc>==gcc] ", { desc = "snippet se
 vim.keymap.set("n", "<leader>ka", "<cmd>cd ~/.archlinux/<CR>")
 vim.keymap.set("n", "<leader>kb", "<cmd>cd ~/personal/<CR>")
 vim.keymap.set("n", "<leader>kc", "<cmd>cd ~/.projects/<CR>")
-vim.keymap.set("n", "<leader>kd", "<cmd>cd ~/medical/<CR>")
+vim.keymap.set("n", "<leader>kd", "<cmd>cd ~/mbbs/<CR>")
 vim.keymap.set("n", "<leader>ke", "<cmd>cd ~/<CR>")
 vim.keymap.set("n", "<leader>kf", "<cmd>cd ~/.local/share/Trash/files<CR>")
+vim.keymap.set("n", "<leader>kg", "<cmd>cd ~/patient/<CR>")
 
 vim.keymap.set("n", "<leader>ja", "<cmd>cd ~/.devries/next.js/docs/01-app<CR>")
 vim.keymap.set("n", "<leader>jb", "<cmd>cd ~/.devries/better-auth/docs/content/docs<CR>")
@@ -178,25 +179,37 @@ vim.keymap.set("n", "<leader>jh", "<cmd>cd ~/.devries/mdn/files/en-us/web/http<C
 vim.keymap.set("n", "<leader>ji", "<cmd>cd ~/.devries/mdn/files/en-us/web/api<CR>")
 
 vim.keymap.set({ "n", "x" }, "<leader>g_y", function()
-  Snacks.gitbrowse({
-    what = "raw",
-    notify = false,
-    url_patterns = { ["github%.com"] = { raw = "/{branch}/{file}" } },
-    open = function(url)
-      vim.ui.open((url:gsub("^https://github%.com/", "https://raw.githubusercontent.com/")))
-    end,
-  })
+	Snacks.gitbrowse({
+		what = "raw",
+		notify = false,
+		url_patterns = { ["github%.com"] = { raw = "/{branch}/{file}" } },
+		open = function(url)
+			vim.ui.open((url:gsub("^https://github%.com/", "https://raw.githubusercontent.com/")))
+		end,
+	})
 end, { desc = "Git Browse (open raw)" })
 
 vim.keymap.set({ "n", "x" }, "<leader>g_Y", function()
-  Snacks.gitbrowse({
-    what = "raw",
-    notify = false,
-    url_patterns = { ["github%.com"] = { raw = "/{branch}/{file}" } },
-    open = function(url)
-      local raw = url:gsub("^https://github%.com/", "https://raw.githubusercontent.com/")
-      vim.fn.setreg("+", raw)
-      vim.notify("Copied: " .. raw)
-    end,
-  })
+	Snacks.gitbrowse({
+		what = "raw",
+		notify = false,
+		url_patterns = { ["github%.com"] = { raw = "/{branch}/{file}" } },
+		open = function(url)
+			local raw = url:gsub("^https://github%.com/", "https://raw.githubusercontent.com/")
+			vim.fn.setreg("+", raw)
+			vim.notify("Copied: " .. raw)
+		end,
+	})
 end, { desc = "Git Browse (copy raw)" })
+
+-- /usr/share/nvim/runtime/doc/news-0.13.txt:84
+vim.keymap.set("n", "<S-CR>", function()
+	local reg = vim.fn.reg_recorded()
+	return reg == "" and "" or ("@" .. reg)
+end, { expr = true })
+vim.keymap.set("x", "<S-CR>", function()
+	if vim.fn.mode() == "V" then
+		return ":normal! @" .. vim.fn.reg_recorded() .. "<CR>"
+	end
+	return "Q"
+end, { silent = true, expr = true })

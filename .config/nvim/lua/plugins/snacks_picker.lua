@@ -273,8 +273,8 @@ return {
 		},
 		-- stylua: ignore
 		keys = {
-      { "<leader><space>", LazyVim.pick("files", { root = false }), desc = "Find Files (cwd)" },
-      { "<leader>/", LazyVim.pick("live_grep", { root = false }), desc = "Grep (cwd)" },
+      { "<BS>", LazyVim.pick("files", { root = false }), desc = "Find Files (cwd)" },
+      { "<Del>", LazyVim.pick("live_grep", { root = false }), desc = "Grep (cwd)" },
 
 		  { "<leader>g_s", function() Snacks.picker.git_diff({ staged = false, group = true }) end, desc = "Git Status" },
 		  { "<leader>aY", function() Snacks.picker.harpoon() end, desc = "harpoon Picker" },

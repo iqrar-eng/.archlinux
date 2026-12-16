@@ -1,18 +1,9 @@
 # https://github.com/sxyazi/yazi/blob/main/yazi-config/preset/yazi-default.toml
 
-# A TOML linter such as Tombi can use this schema to validate your config.
-# If you encounter any problems, please file an issue at https://github.com/yazi-rs/schemas.
-
-#:schema https://yazi-rs.github.io/schemas/yazi.json
-
 [mgr]
 show_hidden    = true
 linemode       = "size"
 sort_by        = "natural"
-mouse_events   = [ "click", "scroll", "drag" ]
-
-[input]
-cursor_blink = true
 
 [which]
 sort_by      	 = "desc"
@@ -21,3 +12,17 @@ sort_by      	 = "desc"
 play = [
 	{ run = "mpv %s", desc = "mpv", orphan = true },
 ]
+
+[input]
+cd_origin     = "bottom-right"
+create_origin = "bottom-right"
+filter_origin = "bottom-right"
+find_origin   = "bottom-right"
+search_origin = "bottom-right"
+shell_origin  = "bottom-right"
+
+[confirm]
+trash_origin     = "bottom-right"
+delete_origin    = "bottom-right"
+overwrite_origin = "bottom-right"
+quit_origin      = "bottom-right"

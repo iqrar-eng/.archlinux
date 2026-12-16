@@ -120,6 +120,7 @@ hl.bind(
   ]])
 )
 
+hl.bind(mod .. "K", hl.dsp.exec_cmd("hyprshade toggle soft-invert"))
 hl.bind(mod .. "M", hl.dsp.exec_cmd("hypr-toggle-theme"))
 hl.bind(mod .. "S", hl.dsp.exec_cmd("pkill -KILL mpg123 || mpg123 --loop -1 -f 2000 ~/.archlinux/Music/do_not_disturb.mp3"))
 hl.bind(mod .. "J", hl.dsp.exec_cmd("pkill -x hypridle && notify-send 'Hypridle off' || (hypridle & notify-send 'Hypridle on')"))
